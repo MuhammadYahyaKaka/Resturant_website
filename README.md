@@ -1,6 +1,6 @@
 # Zaiqa - Restaurant Website (Astro)
 
-**Zaiqa** - "Karachi ka asli zaiqa". An original desi restaurant website built with
+. An original desi restaurant website built with
 Astro and plain CSS. No copied brand, no trademark - Zaiqa is a made-up name for this project.
 
 ## Stack
