@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import OpeningHours from '../components/OpeningHours.astro';
+---
+<BaseLayout title="Contact Us - Zaiqa Restaurant Karachi" description="Zaiqa Clifton Karachi ka address, phone aur rabta form.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Contact" title="Rabta Karein" />
+    <div class="grid grid-2" style="align-items:start">
+      <form id="cForm" class="card">
+        <label for="cName">Name *</label><input id="cName" required />
+        <label for="cPhone">Phone *</label><input id="cPhone" required />
+        <label for="cMsg">Message *</label><textarea id="cMsg" rows="4" required></textarea>
+        <p class="form-err" id="cErr"></p>
+        <button class="btn" type="submit">Send Message</button>
+        <div class="form-ok" id="cOk" style="margin-top:14px">Message mil gaya hai, hum jald rabta karenge. Shukriya!</div>
+      </form>
+      <div>
+        <div class="card" style="margin-bottom:18px"><h3>Address & Phone</h3><p>Shop 4, Boat Basin Food Street ke qareeb,<br/>Clifton Block 5, Karachi, Pakistan</p><p>Phone: 021-3580-0000<br/>WhatsApp: 0300-1234567<br/>Email: hello@zaiqa.example.com</p></div>
+        <OpeningHours />
+      </div>
+    </div>
+  </div></section>
+  <script>
+    // contact form bhi front-end only hai, bas validation + thanks message
+    document.getElementById('cForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const n = document.getElementById('cName').value.trim();
+      const p = document.getElementById('cPhone').value.trim();
+      const m = document.getElementById('cMsg').value.trim();
+      const err = document.getElementById('cErr');
+      if (!n || p.length < 10 || !m) { err.textContent = 'Teeno fields sahi se bhar dein.'; return; }
+      err.textContent = ''; document.getElementById('cOk').style.display = 'block'; e.target.reset();
+    });
+  </script>
+</BaseLayout>

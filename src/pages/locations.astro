@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import OpeningHours from '../components/OpeningHours.astro';
+const branches = [
+  { name: "Clifton (Main Branch)", addr: "Boat Basin Food Street ke qareeb, Clifton Block 5", phone: "021-3580-0000" },
+  { name: "Bahadurabad (Coming Soon)", addr: "Main Bahadurabad Road - kaam jari hai", phone: "Jald announce hoga" },
+];
+---
+<BaseLayout title="Our Locations - Zaiqa Karachi" description="Zaiqa ki branches - Clifton main branch aur aane wali Bahadurabad branch.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Locations" title="Hum Kahan Hain" />
+    <div class="grid grid-2">{branches.map(b => <article class="card"><h3>{b.name}</h3><p>{b.addr}, Karachi</p><p style="color:var(--muted)">Phone: {b.phone}</p></article>)}<OpeningHours /></div>
+    <div class="notice" style="margin-top:24px">Directions ke liye Google Maps par "Zaiqa Restaurant Clifton" search karein. Parking samne wali gali mein aasani se mil jati hai.</div>
+  </div></section>
+</BaseLayout>

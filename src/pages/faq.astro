@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { faqs } from '../data/faqs.js';
+---
+<BaseLayout title="FAQ - Aksar Pooche Jane Wale Sawal | Zaiqa" description="Delivery, reservation, parking aur payment ke aam sawalon ke jawab.">
+  <section class="section"><div class="container" style="max-width:820px">
+    <SectionHeading eyebrow="FAQ" title="Aksar Pooche Jane Wale Sawal" />
+    {faqs.map(f => <div class="faq-item"><h3>{f.q}</h3><p style="color:var(--muted)">{f.a}</p></div>)}
+    <p style="margin-top:24px">Sawal ka jawab nahi mila? <a href="/contact">Hum se rabta karein</a>.</p>
+  </div></section>
+</BaseLayout>

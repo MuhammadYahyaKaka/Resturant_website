@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { testimonials } from '../data/testimonials.js';
+---
+<BaseLayout title="Customer Reviews - Zaiqa Karachi" description="Zaiqa ke customers kya kehte hain - asli reviews, Clifton Karachi.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Reviews" title="Customers Ki Zubaani" text="Average rating 4.7 / 5 - shukriya Karachi, aur jahan kami hai wahan hum kaam kar rahe hain." />
+    <div class="grid grid-3">{testimonials.map(item => <TestimonialCard item={item} />)}</div>
+    <div class="notice" style="margin-top:26px">Aapka tajurba kesa raha? Counter par feedback book hai, ya Google par review chor dein - hum har review parhte hain.</div>
+  </div></section>
+</BaseLayout>

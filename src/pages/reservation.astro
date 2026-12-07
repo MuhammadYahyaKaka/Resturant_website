@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ReservationForm from '../components/ReservationForm.astro';
+import OpeningHours from '../components/OpeningHours.astro';
+---
+<BaseLayout title="Reserve a Table - Zaiqa Karachi" description="Zaiqa Clifton mein table reserve karein - family hall, main dining ya outdoor.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Reservation" title="Table Book Karein" text="Form bhar dein, hum phone par confirm kar denge. Urgent hai to seedha call kar lein: 021-3580-0000" />
+    <div class="grid grid-2" style="align-items:start"><ReservationForm /><div><OpeningHours /><div class="notice" style="margin-top:18px">Note: Ye online form sirf request hai. Booking tab confirm hoti hai jab hamari team phone par confirm kar de.</div></div></div>
+  </div></section>
+</BaseLayout>

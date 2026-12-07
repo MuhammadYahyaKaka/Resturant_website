@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import MenuCard from '../components/MenuCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import OpeningHours from '../components/OpeningHours.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { featured } from '../data/menu.js';
+import { testimonials } from '../data/testimonials.js';
+---
+<BaseLayout title="Zaiqa - Karachi ka asli zaiqa | Desi Restaurant Clifton" description="Biryani, BBQ aur karahi - Zaiqa restaurant Clifton Karachi mein ghar jaisa desi khana.">
+  <Hero heading="Karachi ka asli zaiqa, har bite mein" text="2012 se Clifton mein desi khana bana rahe hain - dum wali biryani, coal BBQ aur desi ghee ki karahi. Koi shortcut nahi, bas fresh masalay aur waqt." />
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Customer favourites" title="Featured Dishes" text="Ye woh dishes hain jin ke liye log dobara aate hain." />
+      <div class="grid grid-3">{featured.slice(0,6).map(item => <MenuCard item={item} />)}</div>
+      <p style="text-align:center;margin-top:28px"><a href="/menu">Poora menu dekhein →</a></p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container grid grid-2" style="align-items:start">
+      <div>
+        <SectionHeading eyebrow="Visit us" title="Aaj ka plan bana lein" />
+        <p>Family hall, outdoor seating aur live BBQ counter - doston ke dinner ho ya family ki dawat, jagah mil jayegi. Bas weekend par reservation kar lena behtar rehta hai.</p>
+        <p><a class="btn" href="/reservation">Book a Table</a> <a class="btn ghost" href="/locations">Location & Directions</a></p>
+      </div>
+      <OpeningHours />
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Reviews" title="Log kya kehte hain" />
+      <div class="grid grid-3">{testimonials.slice(0,3).map(item => <TestimonialCard item={item} />)}</div>
+    </div>
+  </section>
+  <CtaBanner />
+</BaseLayout>

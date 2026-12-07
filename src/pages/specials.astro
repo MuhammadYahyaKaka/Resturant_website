@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+// chef specials har season badalte hain, is liye ye list isi page par rakhi hai
+const specials = [
+  { day: "Monday", dish: "Chicken White Karahi", note: "Rs 1,350 (half) - sirf Monday" },
+  { day: "Wednesday", dish: "Mutton Paya", note: "Subah 8 baje se, jab tak khatam na ho" },
+  { day: "Friday", dish: "Beef Biryani + Zarda", note: "Jummay wala combo, Rs 550" },
+  { day: "Sunday", dish: "Family BBQ Night", note: "Platter par 10% off, 7 PM ke baad" },
+];
+---
+<BaseLayout title="Weekly Specials - Zaiqa Karachi" description="Har hafte ke khaas din aur dishes - paya Wednesday, BBQ night Sunday.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Specials" title="Hafte Bhar Ke Specials" text="Ye dishes roz menu mein nahi milti, in ke din fix hain." />
+    <div class="grid grid-2">{specials.map(s => <article class="card"><p class="tag">{s.day}</p><h3 style="margin-top:10px">{s.dish}</h3><p style="color:var(--muted)">{s.note}</p></article>)}</div>
+    <div class="notice" style="margin-top:28px">Paya aur white karahi limited quantity mein bante hain. Aane se pehle phone kar lein to disappoint nahi honge.</div>
+  </div></section>
+  <CtaBanner />
+</BaseLayout>

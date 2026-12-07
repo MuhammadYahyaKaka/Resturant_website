@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { galleryItems } from '../data/gallery.js';
+---
+<BaseLayout title="Gallery - Zaiqa Restaurant" description="Zaiqa ke khano aur mahaul ki jhalak.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Gallery" title="Zaiqa Ki Jhalak" text="Filhal colour placeholders hain - asal photoshoot ki tasaveer jald yahan ayengi." />
+    <div class="gallery-grid">{galleryItems.map(g => <div class={`food-art ${g.art}`} style="min-height:170px"><span>{g.label}</span></div>)}</div>
+  </div></section>
+</BaseLayout>

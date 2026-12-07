@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+const offers = [
+  { title: "Family Deal - Rs 2,999", text: "BBQ platter + biryani (4 servings) + 1.5L drink. 4-5 logo ke liye, roz shaam 6 ke baad." },
+  { title: "Student Discount 15%", text: "Valid student card dikhayein, weekday lunch par 15% off. Dine-in only." },
+  { title: "Birthday Wala Free Meetha", text: "Birthday par CNIC dikhayein, meetha hamari taraf se. Table ke har banday ke liye." },
+  { title: "Lunch Deal - Rs 499", text: "Mon-Thu 12-4 PM: biryani ya pulao + drink + kheer." },
+];
+---
+<BaseLayout title="Offers & Deals - Zaiqa Karachi" description="Family deal, student discount aur lunch offers - Zaiqa Clifton.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Offers" title="Deals Jo Sach Mein Kaam Ki Hain" text="Koi chhupa charge nahi. Terms har deal ke sath wazeh hain." />
+    <div class="grid grid-2">{offers.map(o => <article class="card"><h3>{o.title}</h3><p style="color:var(--muted)">{o.text}</p></article>)}</div>
+    <p style="color:var(--muted);margin-top:20px">Offers ek sath combine nahi hote. Management rates change kar sakta hai, latest rate counter par confirm kar lein.</p>
+  </div></section>
+</BaseLayout>
