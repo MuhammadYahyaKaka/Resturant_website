@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { posts } from '../../data/blog.js';
+---
+<BaseLayout title="Blog - Zaiqa | Khane Ki Kahaniyan" description="Biryani, BBQ aur Karachi ki food culture par hamari kahaniyan aur tips.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Blog" title="Kitchen Se Kahaniyan" text="Recipes nahi (woh secret hain), lekin kahaniyan aur tips bohat hain." />
+    <div class="grid grid-3">{posts.map(post => <BlogCard post={post} />)}</div>
+  </div></section>
+</BaseLayout>
