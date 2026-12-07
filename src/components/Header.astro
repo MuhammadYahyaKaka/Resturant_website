@@ -1,0 +1,29 @@
+---
+// sticky header + mobile menu. Toggle wala chhota sa script neeche hai.
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/menu", label: "Menu" },
+  { href: "/specials", label: "Specials" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="/">Zaiqa<span>.</span><small>Karachi ka asli zaiqa</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">Menu</button>
+    <nav class="main-nav" id="mainNav">
+      {links.map(l => <a href={l.href} style={current === l.href ? "color:#e9a13b" : ""}>{l.label}</a>)}
+      <a class="btn gold" href="/reservation" style="padding:8px 16px">Reserve a Table</a>
+    </nav>
+  </div>
+</header>
+<script>
+  // mobile nav - bas class toggle karni hai
+  const btn = document.getElementById('navToggle');
+  const nav = document.getElementById('mainNav');
+  btn?.addEventListener('click', () => nav?.classList.toggle('open'));
+</script>

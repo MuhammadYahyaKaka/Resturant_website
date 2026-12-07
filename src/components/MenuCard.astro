@@ -1,0 +1,9 @@
+---
+const { item } = Astro.props;
+---
+<article class="card menu-card">
+  <div class={`food-art ${item.art}`} style="min-height:110px"><span>{item.name}</span></div>
+  <div class="top" style="margin-top:6px"><h3>{item.name}</h3><span class="price">Rs {item.price}</span></div>
+  {item.desc && <p style="color:var(--muted)">{item.desc}</p>}
+  {item.tag && <span class="tag">{item.tag}</span>}
+</article>

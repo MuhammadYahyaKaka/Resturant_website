@@ -1,0 +1,16 @@
+---
+const { heading, text, showButtons = true } = Astro.props;
+---
+<section class="hero">
+  <div class="container">
+    <p class="tag" style="background:#ffffff22;color:#f3d9a4">Clifton, Karachi — Since 2012</p>
+    <h1>{heading}</h1>
+    <p>{text}</p>
+    {showButtons && (
+      <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn gold" href="/menu">See Menu</a>
+        <a class="btn" href="/reservation" style="background:transparent;border-color:#fff;color:#fff!important">Book a Table</a>
+      </p>
+    )}
+  </div>
+</section>

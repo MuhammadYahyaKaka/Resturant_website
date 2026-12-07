@@ -1,0 +1,9 @@
+---
+const { item } = Astro.props;
+const stars = "★".repeat(item.stars) + "☆".repeat(5 - item.stars);
+---
+<article class="card">
+  <p class="stars">{stars}</p>
+  <p>“{item.text}”</p>
+  <p style="margin:0"><strong>{item.name}</strong><br/><small style="color:var(--muted)">{item.area}, Karachi</small></p>
+</article>

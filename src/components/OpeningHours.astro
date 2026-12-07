@@ -1,0 +1,13 @@
+---
+// timings ek hi jagah rakhe hain taake har page par same dikhen
+const rows = [
+  ["Monday - Thursday", "12:00 PM - 12:00 AM"],
+  ["Friday", "2:00 PM - 1:00 AM"],
+  ["Saturday - Sunday", "12:00 PM - 1:00 AM"],
+];
+---
+<div class="card">
+  <h3>Opening Hours</h3>
+  {rows.map(r => <p style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0"><span>{r[0]}</span><strong>{r[1]}</strong></p>)}
+  <p style="margin-top:12px;color:var(--muted)">Kitchen last order band hone se 30 minute pehle leta hai.</p>
+</div>

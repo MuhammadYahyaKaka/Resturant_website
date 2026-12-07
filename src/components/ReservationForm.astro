@@ -1,0 +1,35 @@
+---
+// NOTE: ye form front-end only hai - submit par success message aata hai,
+// koi booking server par save nahi hoti. Real booking ke liye phone/WhatsApp.
+---
+<form id="resForm" class="card" novalidate>
+  <div class="grid grid-2">
+    <div><label for="rName">Your name *</label><input id="rName" required placeholder="e.g. Ali Raza" /></div>
+    <div><label for="rPhone">Phone / WhatsApp *</label><input id="rPhone" required placeholder="03xx-xxxxxxx" /></div>
+    <div><label for="rDate">Date *</label><input id="rDate" type="date" required /></div>
+    <div><label for="rTime">Time</label><select id="rTime"><option>7:00 PM</option><option>8:00 PM</option><option selected>9:00 PM</option><option>10:00 PM</option></select></div>
+    <div><label for="rGuests">Guests</label><select id="rGuests"><option>2</option><option>4</option><option>6</option><option>8+</option></select></div>
+    <div><label for="rArea">Seating</label><select id="rArea"><option>Family Hall</option><option>Main Dining</option><option>Outdoor</option></select></div>
+  </div>
+  <label for="rNote">Special request (optional)</label>
+  <textarea id="rNote" rows="3" placeholder="Birthday hai, window wali table, kam mirch..."></textarea>
+  <p class="form-err" id="resErr"></p>
+  <button class="btn" type="submit">Request Reservation</button>
+  <div class="form-ok" id="resOk" style="margin-top:16px"></div>
+</form>
+<script>
+  const form = document.getElementById('resForm');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rName').value.trim();
+    const phone = document.getElementById('rPhone').value.trim();
+    const date = document.getElementById('rDate').value;
+    const err = document.getElementById('resErr');
+    const ok = document.getElementById('resOk');
+    if (!name || phone.length < 10 || !date) { err.textContent = 'Name, sahi phone number aur date lazmi hai.'; return; }
+    err.textContent = '';
+    ok.style.display = 'block';
+    ok.textContent = `Shukriya ${name}! Aapki reservation request mil gayi hai (${date}). Hum jald phone par confirm kar denge.`;
+    form.reset();
+  });
+</script>

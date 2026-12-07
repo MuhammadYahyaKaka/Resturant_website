@@ -1,0 +1,9 @@
+---
+const { post } = Astro.props;
+---
+<article class="card">
+  <div class={`food-art ${post.art}`} style="min-height:120px"><span>{post.readTime} read</span></div>
+  <h3 style="margin-top:14px"><a href={`/blog/${post.slug}`}>{post.title}</a></h3>
+  <p style="color:var(--muted)">{post.excerpt}</p>
+  <small>{post.date} · {post.readTime}</small>
+</article>
