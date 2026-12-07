@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MenuCard from '../../components/MenuCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { byCategory, categories } from '../../data/menu.js';
+const items = byCategory("starters");
+---
+<BaseLayout title="Starters Menu - Zaiqa Karachi" description="Halki phulki shuruaat - samosa, wings aur dahi bhallay at Zaiqa restaurant, Clifton Karachi.">
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Menu" title="Starters" text="Halki phulki shuruaat - samosa, wings aur dahi bhallay" />
+      <p class="prose" style="margin:0 auto 26px">Khana bada ho ya chhota, shuruaat achi honi chahiye. Hamare starters table par sab se pehle khatam hote hain, khaas tor par samosa aur wings.</p>
+      <p style="text-align:center;margin-bottom:30px">{categories.map(c => <a href={`/menu/${c.slug}`} style="margin:0 8px">{c.label}</a>)}</p>
+      <div class="grid grid-3">{items.map(item => <MenuCard item={item} />)}</div>
+      <p style="text-align:center;margin-top:34px"><a class="btn" href="/reservation">Reserve a Table</a></p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MenuCard from '../../components/MenuCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { byCategory, categories } from '../../data/menu.js';
+const items = byCategory("desserts");
+---
+<BaseLayout title="Desserts Menu - Zaiqa Karachi" description="Khane ke baad meetha to banta hai at Zaiqa restaurant, Clifton Karachi.">
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Menu" title="Desserts" text="Khane ke baad meetha to banta hai" />
+      <p class="prose" style="margin:0 auto 26px">Desi meethay hamari kamzori hain. Kheer mitti ke bartan mein jamti hai aur jamun roz garam bante hain.</p>
+      <p style="text-align:center;margin-bottom:30px">{categories.map(c => <a href={`/menu/${c.slug}`} style="margin:0 8px">{c.label}</a>)}</p>
+      <div class="grid grid-3">{items.map(item => <MenuCard item={item} />)}</div>
+      <p style="text-align:center;margin-top:34px"><a class="btn" href="/reservation">Reserve a Table</a></p>
+    </div>
+  </section>
+</BaseLayout>

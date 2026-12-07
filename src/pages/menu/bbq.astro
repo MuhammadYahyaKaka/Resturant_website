@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MenuCard from '../../components/MenuCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { byCategory, categories } from '../../data/menu.js';
+const items = byCategory("bbq");
+---
+<BaseLayout title="BBQ & Grill Menu - Zaiqa Karachi" description="Coal par bana BBQ, dhuein wala zaiqa at Zaiqa restaurant, Clifton Karachi.">
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Menu" title="BBQ & Grill" text="Coal par bana BBQ, dhuein wala zaiqa" />
+      <p class="prose" style="margin:0 auto 26px">BBQ counter shaam 6 baje ke baad chalta hai. Har item coal par banta hai, gas grill nahi - farq pehle bite mein pata chal jata hai.</p>
+      <p style="text-align:center;margin-bottom:30px">{categories.map(c => <a href={`/menu/${c.slug}`} style="margin:0 8px">{c.label}</a>)}</p>
+      <div class="grid grid-3">{items.map(item => <MenuCard item={item} />)}</div>
+      <p style="text-align:center;margin-top:34px"><a class="btn" href="/reservation">Reserve a Table</a></p>
+    </div>
+  </section>
+</BaseLayout>

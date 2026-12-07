@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MenuCard from '../../components/MenuCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { menuItems, categories } from '../../data/menu.js';
+---
+<BaseLayout title="Full Menu - Zaiqa Restaurant Karachi" description="Zaiqa ka poora menu: starters, biryani, karahi, BBQ, desserts aur drinks. Rates ke sath.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Menu" title="Poora Menu" text="Sare rates PKR mein hain, GST counter par bill mein wazeh hota hai." />
+    <p style="text-align:center;margin-bottom:34px">{categories.map(c => <a href={`/menu/${c.slug}`} style="margin:0 10px;font-weight:bold">{c.label}</a>)}</p>
+    {categories.map(cat => (
+      <h2 style="margin:36px 0 18px">{cat.label}</h2>
+      <div class="grid grid-3">{menuItems.filter(i => i.category === cat.slug).map(item => <MenuCard item={item} />)}</div>
+    ))}
+  </div></section>
+</BaseLayout>
