@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+const jobs = [
+  { title: "BBQ Cook", type: "Full time · Clifton", text: "Coal BBQ ka tajurba lazmi. Shaam ki shift." },
+  { title: "Waiter / Server", type: "Full time · Clifton", text: "Family hall ke liye. Khana aur transport allowance milega." },
+  { title: "Kitchen Helper", type: "Full time · Clifton", text: "Tajurba na ho to sikha denge, mehnat lazmi hai." },
+  { title: "Cashier (Evening)", type: "Part time · Clifton", text: "Basic computer aana chahiye." },
+];
+---
+<BaseLayout title="Careers - Zaiqa Restaurant Karachi Jobs" description="Zaiqa mein nokri - cook, waiter, kitchen helper aur cashier ki aasamiyan.">
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="Careers" title="Hamari Team Join Karein" text="Khana time par, tankhwa time par - ye hamara usool hai staff ke sath bhi." />
+    <div class="grid grid-2">{jobs.map(j => <article class="card"><h3>{j.title}</h3><p class="tag">{j.type}</p><p style="color:var(--muted);margin-top:10px">{j.text}</p></article>)}</div>
+    <p style="margin-top:24px">Apply karne ke liye CV counter par de dein ya WhatsApp karein: 0300-1234567. Is website par online apply nahi hota.</p>
+  </div></section>
+</BaseLayout>
